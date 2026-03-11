@@ -9,15 +9,15 @@ namespace Nancy.Demo.Samples.Modules
         {
             this.RequiresAuthentication();
 
-            Delete["/contributor/{username}"] = parameters =>
+            Delete("/contributor/{username}", parameters =>
             {
                 contributorRepository.DeleteByUserName((string)parameters.username);
                 demoRepository.DeleteByAuthor((string)parameters.username);
 
                 return Response.AsRedirect("~/contributors");
-            };
+            });
 
-            Post["/contributors/refresh"] = parameters =>
+            Post("/contributors/refresh", parameters =>
             {
                 var model =
                     contributorRepository.GetAll();
@@ -36,7 +36,7 @@ namespace Nancy.Demo.Samples.Modules
                 }
 
                 return Response.AsRedirect("~/contributors");
-            };
+            });
         }
     }
 }

@@ -1,4 +1,4 @@
-﻿namespace Nancy.Demo.Samples
+namespace Nancy.Demo.Samples
 {
     using System.IO;
     using Authentication.Forms;
@@ -17,7 +17,7 @@
             base.ApplicationStartup(container, pipelines);
 
             var cryptographyConfiguration = new CryptographyConfiguration(
-                new RijndaelEncryptionProvider(new PassphraseKeyGenerator(Configuration.EncryptionKey, new byte[] { 8, 2, 10, 4, 68, 120, 7, 14 })),
+                null,
                 new DefaultHmacProvider(new PassphraseKeyGenerator(Configuration.HmacKey, new byte[] { 1, 20, 73, 49, 25, 106, 78, 86 })));
 
             var authenticationConfiguration =
@@ -37,8 +37,8 @@
 
             var config = new Configuration();
 
-            var binDirectory = 
-                Path.GetDirectoryName(this.GetType().GetAssemblyPath());
+            var binDirectory =
+                Path.GetDirectoryName(this.GetType().Assembly.Location);
 
             var configPath =
                 Path.Combine(binDirectory ?? @".\", "deploy.config");
@@ -63,9 +63,6 @@
             container.Register<IContributorRepository, MongoDbContributorRepository>();
         }
 
-        protected override DiagnosticsConfiguration DiagnosticsConfiguration
-        {
-            get { return new DiagnosticsConfiguration() { Password = Configuration.Password }; }
-        }
+
     }
 }

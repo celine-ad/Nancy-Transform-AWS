@@ -1,10 +1,11 @@
-﻿namespace Nancy.Demo.Samples
+namespace Nancy.Demo.Samples
 {
     using System;
     using System.Collections.Generic;
     using System.Linq;
     using Authentication.Forms;
-    using Security;
+using Security;
+using System.Security.Claims;
 
     public class UserDatabase : IUserMapper, IUserDatabase
     {
@@ -15,13 +16,13 @@
             users.Add(new Tuple<string, string, Guid>("admin", Configuration.Password, new Guid("55E1E49E-B7E8-4EEA-8459-7A906AC4D4C0")));
         }
 
-        public IUserIdentity GetUserFromIdentifier(Guid identifier, NancyContext context)
+        public ClaimsPrincipal GetUserFromIdentifier(Guid identifier, NancyContext context)
         {
             var userRecord = users.FirstOrDefault(u => u.Item3 == identifier);
 
             return userRecord == null
                        ? null
-                       : new User { UserName = userRecord.Item1 };
+                       : new ClaimsPrincipal(new ClaimsIdentity(new[] { new Claim(ClaimTypes.Name, userRecord.Item1) }));
         }
 
         public Guid? ValidateUser(string password)

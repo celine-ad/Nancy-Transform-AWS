@@ -8,12 +8,12 @@ namespace Nancy.Demo.Samples.Modules
         public Login(IUserDatabase userDatabase)
         {
 
-            Get["/login"] = x =>
+            Get("/login", x =>
             {
                 return View["login"];
-            };
+            });
 
-            Post["/login"] = parameters =>
+            Post("/login", parameters =>
             {
                 var userGuid = userDatabase.ValidateUser((string)this.Request.Form.Password);
 
@@ -25,12 +25,12 @@ namespace Nancy.Demo.Samples.Modules
                 DateTime? expiry = null;
 
                 return this.LoginAndRedirect(userGuid.Value, expiry);
-            };
+            });
 
-            Get["/logout"] = x =>
+            Get("/logout", x =>
             {
                 return this.LogoutAndRedirect("~/");
-            };
+            });
         }
     }
 }

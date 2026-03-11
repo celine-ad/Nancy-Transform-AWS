@@ -1,4 +1,4 @@
-﻿namespace Nancy.Demo.Samples.Modules
+namespace Nancy.Demo.Samples.Modules
 {
     using Data;
 
@@ -7,15 +7,15 @@
         public Api(IDemoRepository demoRepository, IContributorRepository contributorRepository)
             : base("/api")
         {
-            Get["/contributors"] = parameters =>
+            Get("/contributors", parameters =>
             {
                 return Negotiate.WithModel(contributorRepository.GetAll());
-            };
+            });
 
-            Get["/demos"] = parameters =>
+            Get("/demos", parameters =>
             {
                 return Negotiate.WithModel(demoRepository.GetAll());
-            };
+            });
         }
     }
 }

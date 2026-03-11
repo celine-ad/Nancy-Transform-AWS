@@ -1,21 +1,21 @@
-﻿namespace Nancy.Demo.Samples.Modules
+namespace Nancy.Demo.Samples.Modules
 {
     public class Home : NancyModule
     {
         public Home()
         {
-            Get["/"] = parameters =>
+            Get("/", parameters =>
             {
                 return View["index"];
-            };
+            });
 
-            Get["/about"] = parameters => {
+            Get("/about", parameters => {
                 return View["about"];
-            };
+            });
 
-            Get["/howto"] = parameters => {
+            Get("/howto", parameters => {
                 return View["howto"];
-            };
+            });
         }
     }
 }
