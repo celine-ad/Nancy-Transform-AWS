@@ -1,4 +1,4 @@
-﻿namespace Nancy.Demo.Samples.Modules
+namespace Nancy.Demo.Samples.Modules
 {
     using System;
     using Authentication.Forms;
@@ -7,23 +7,22 @@
     {
         public Home(IUserDatabase userDatabase)
         {
-            Get["/"] = parameters =>
-                           {
-
-                               var user = Context.CurrentUser;
+            Get("/", parameters =>
+ {
+                var user = Context.CurrentUser;
                 return View["index"];
-            };
+            });
 
-            Get["/about"] = parameters => {
+            Get("/about", parameters => {
                 return View["about"];
-            };
+            });
 
-            Get["/login"] = x =>
+            Get("/login", x =>
             {
                 return View["login"];
-            };
+            });
 
-            Post["/login"] = parameters => {
+            Post("/login", parameters => {
                 var userGuid = userDatabase.ValidateUser((string)this.Request.Form.Password);
 
                 if (userGuid == null)
@@ -39,11 +38,11 @@
                 //}
 
                 return this.LoginAndRedirect(userGuid.Value, expiry);
-            };
+            });
 
-            Get["/logout"] = x => {
+            Get("/logout", x => {
                 return this.LogoutAndRedirect("~/");
-            };
+            });
         }
     }
 }

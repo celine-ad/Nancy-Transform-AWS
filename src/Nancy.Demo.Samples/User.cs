@@ -1,9 +1,9 @@
-﻿namespace Nancy.Demo.Samples
+namespace Nancy.Demo.Samples
 {
     using System.Collections.Generic;
     using Security;
 
-    public class User : IUserIdentity
+    public class User
     {
         public string UserName { get; set; }
 

@@ -1,4 +1,4 @@
-﻿namespace Nancy.Demo.Samples
+namespace Nancy.Demo.Samples
 {
     using Authentication.Forms;
     using Cryptography;
@@ -15,7 +15,7 @@
             base.ApplicationStartup(container, pipelines);
 
             var cryptographyConfiguration = new CryptographyConfiguration(
-                new RijndaelEncryptionProvider(new PassphraseKeyGenerator("SuperSecretPass", new byte[] { 1, 2, 3, 4, 5, 6, 7, 8 })),
+                new AesEncryptionProvider(new PassphraseKeyGenerator("SuperSecretPass", new byte[] { 1, 2, 3, 4, 5, 6, 7, 8 })),
                 new DefaultHmacProvider(new PassphraseKeyGenerator("UberSuperSecure", new byte[] { 1, 2, 3, 4, 5, 6, 7, 8 })));
 
             var config =
@@ -32,7 +32,7 @@
         protected override void ConfigureApplicationContainer(TinyIoCContainer container)
         {
             base.ConfigureApplicationContainer(container);
-            
+
             var client = new MongoClient(ConnectionString);
             var server = client.GetServer();
 

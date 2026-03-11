@@ -7,11 +7,11 @@ namespace Nancy.Demo.Samples.Modules
         public Contributors(IContributorRepository contributorRepository, IDemoModelFactory demoModelFactory, IGitHubUserFactory factory)
             : base("/contributors")
         {
-            Get["/"] = x => {
+            Get("/", x => {
                 return View["contributors"];
-            };
+            });
 
-            Post["/"] = x => {
+            Post("/", x => {
                 var contributor =
                     factory.Retrieve((string)Request.Form.username);
 
@@ -21,7 +21,7 @@ namespace Nancy.Demo.Samples.Modules
                 }
 
                 return Response.AsRedirect("~/contributors");
-            };
+            });
         }
     }
 }
